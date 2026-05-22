@@ -1,0 +1,147 @@
+<!-- 
+  GLASSFLOW MES - MAIN LAYOUT 
+  Este es el cascarón principal del dashboard industrial. Todo documentado en español.
+-->
+<div class="app-container">
+  
+  <!-- Sidebar de Navegación Lateral -->
+  <aside class="sidebar glass-panel">
+    <div class="brand">
+      <div class="logo-glow"></div>
+      <h2>GlassFlow<span>MES</span></h2>
+    </div>
+    
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active">
+        <span class="icon">📊</span>
+        Dashboard Global
+      </a>
+      <a href="#" class="nav-item">
+        <span class="icon">🏭</span>
+        Gestión de Lotes
+      </a>
+      <a href="#" class="nav-item">
+        <span class="icon">🔍</span>
+        Escaner & Trazabilidad
+      </a>
+      <a href="#" class="nav-item">
+        <span class="icon">⚙️</span>
+        Configuración
+      </a>
+    </nav>
+
+    <div class="user-profile">
+      <div class="avatar">S</div>
+      <div class="info">
+        <span class="name">Admin. Planta</span>
+        <span class="role">Supervisor</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Área Principal de Contenido -->
+  <main class="main-content">
+    
+    <!-- Topbar Informativo -->
+    <header class="topbar">
+      <div class="breadcrumbs">
+        <span class="text-muted">Inicio</span> <span class="separator">/</span> <strong>Dashboard</strong>
+      </div>
+      <div class="actions">
+        <button class="btn-outline">🔔 Alertas <span class="badge badge-pending">3</span></button>
+        <button class="btn-primary">+ Nuevo Lote</button>
+      </div>
+    </header>
+
+    <!-- Simulación de Dashboard Home (Luego será enrutado dinámicamente) -->
+    <div class="dashboard-grid animate-fade-in">
+      
+      <!-- KPI Cards (Tarjetas de Indicadores Clave) -->
+      <div class="kpi-card glass-panel">
+        <div class="kpi-header">
+          <span class="title">Producción del Día</span>
+          <span class="icon">📈</span>
+        </div>
+        <div class="kpi-value">1,248 <span class="unit">ventanas</span></div>
+        <div class="kpi-trend text-success">+12% vs ayer</div>
+      </div>
+
+      <div class="kpi-card glass-panel">
+        <div class="kpi-header">
+          <span class="title">Lotes Activos</span>
+          <span class="icon">📦</span>
+        </div>
+        <div class="kpi-value">14 <span class="unit">en piso</span></div>
+        <div class="kpi-trend text-warning">3 con retraso</div>
+      </div>
+
+      <div class="kpi-card glass-panel">
+        <div class="kpi-header">
+          <span class="title">Rendimiento Corte</span>
+          <span class="icon">✂️</span>
+        </div>
+        <div class="kpi-value">98.5<span class="unit">%</span></div>
+        <div class="kpi-trend text-success">Estado Óptimo</div>
+      </div>
+
+      <!-- Tabla de Lotes Recientes -->
+      <div class="recent-batches glass-panel">
+        <h3>Lotes en Piso de Planta</h3>
+        <table class="industrial-table">
+          <thead>
+            <tr>
+              <th>ID Lote</th>
+              <th>Progreso</th>
+              <th>Estación Actual</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>#BATCH-5012</strong></td>
+              <td>
+                <div class="progress-bar">
+                  <div class="fill" style="width: 75%"></div>
+                </div>
+                <span class="progress-text">75% (75/100)</span>
+              </td>
+              <td>Ensamble</td>
+              <td><span class="badge badge-process">En Proceso</span></td>
+              <td><button class="btn-outline btn-sm">Ver Detalles</button></td>
+            </tr>
+            <tr>
+              <td><strong>#BATCH-5013</strong></td>
+              <td>
+                <div class="progress-bar">
+                  <div class="fill" style="width: 25%"></div>
+                </div>
+                <span class="progress-text">25% (25/100)</span>
+              </td>
+              <td>Corte</td>
+              <td><span class="badge badge-process">En Proceso</span></td>
+              <td><button class="btn-outline btn-sm">Ver Detalles</button></td>
+            </tr>
+            <tr>
+              <td><strong>#BATCH-5011</strong></td>
+              <td>
+                <div class="progress-bar">
+                  <div class="fill" style="width: 100%"></div>
+                </div>
+                <span class="progress-text">100% (50/50)</span>
+              </td>
+              <td>Empaque</td>
+              <td><span class="badge badge-success">Completado</span></td>
+              <td><button class="btn-outline btn-sm">Ver Detalles</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+    
+    <!-- Aquí inyectaremos dinámicamente las otras pantallas con el Angular Router -->
+    <!-- <router-outlet></router-outlet> -->
+
+  </main>
+</div>

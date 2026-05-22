@@ -1,0 +1,90 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+// Tema oscuro Angular Material 17 (define-dark-theme)
+$gf-primary: mat.define-palette(mat.$cyan-palette, 500, 300, 700);
+$gf-accent: mat.define-palette(mat.$teal-palette, A200, A100, A400);
+$gf-warn: mat.define-palette(mat.$red-palette);
+
+$gf-theme: mat.define-dark-theme((
+  color: (
+    primary: $gf-primary,
+    accent: $gf-accent,
+    warn: $gf-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Inter, Roboto, sans-serif',
+  ),
+  density: 0,
+));
+
+html {
+  color-scheme: dark;
+  @include mat.all-component-themes($gf-theme);
+}
+
+:root {
+  --gf-primary: #3b82f6;
+  --gf-accent: #06b6d4;
+  --gf-bg: #1a2332;
+  --gf-surface: #1e293b;
+  --gf-surface-elevated: #334155;
+  --gf-text: #f8fafc;
+  --gf-muted: #94a3b8;
+  --gf-border: rgba(255, 255, 255, 0.1);
+  --gf-error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', Roboto, sans-serif;
+  background: var(--gf-bg);
+  color: var(--gf-text);
+}
+
+.mat-mdc-card {
+  background: var(--gf-surface) !important;
+  color: var(--gf-text) !important;
+  border: 1px solid var(--gf-border);
+  border-radius: 16px !important;
+}
+
+.gf-page {
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.gf-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.gf-kpi {
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gf-surface), var(--gf-surface-elevated));
+  border: 1px solid var(--gf-border);
+}
+
+.gf-kpi h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--gf-muted);
+  font-weight: 500;
+}
+
+.gf-kpi .value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gf-accent);
+}

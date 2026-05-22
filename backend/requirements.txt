@@ -1,0 +1,7 @@
+# GlassFlow MES — Stack: Python + Supabase (sin SQL Server, sin C++)
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-multipart
+supabase==2.9.1
